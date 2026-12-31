@@ -1,0 +1,65 @@
+# Bé vui học
+
+Trang web học mà chơi cho bé 2–3 tuổi. Bé tự chơi được, không cần biết đọc: cô giáo hỏi bằng giọng nói, bé chạm vào hình để trả lời.
+
+**Chơi ngay: https://hqt95na.github.io/be-vui-hoc/**
+
+## Các trò chơi
+
+| Trò | Tiếng Việt 🇻🇳 | Tiếng Anh 🇬🇧 |
+|---|---|---|
+| Các loại xe | 12 xe quen thuộc ở Việt Nam, kèm tên tiếng Anh | Cùng 12 xe, hoàn toàn bằng tiếng Anh |
+| Con số | 1–10, đếm từng vật thành tiếng, kèm tiếng Anh | 1–10, hoàn toàn bằng tiếng Anh |
+| Chữ cái | 29 chữ, đọc theo âm mầm non (bờ, cờ…) | A–Z |
+
+Mỗi lượt gồm 3–5 thẻ: làm quen, đọc theo cô, rồi trả lời câu đố. Chạm nhầm thì không bị chê, cô gọi tên hình đó và mời bé thử lại. Hết lượt, cô nhắc bé đi học, đi chơi, ăn cơm, đi tắm hoặc đi ngủ tùy theo giờ trên máy.
+
+## Cài lên iPad, chơi không cần mạng
+
+1. Mở link trên bằng Safari, bấm **Chia sẻ → Thêm vào Màn hình chính**.
+2. Khi còn mạng, mở game từ icon vừa thêm và chờ góc dưới bên trái hiện **"Đã sẵn sàng chơi không cần mạng"** (tải khoảng 20 MB).
+
+Từ đó mất mạng vẫn chơi được. Khi có bản mới, game tự tải ngầm lúc mở có mạng và dùng từ lần mở sau.
+
+## Chạy trên máy
+
+Tải repo về rồi mở `index.html` bằng trình duyệt. Không cần cài đặt hay build.
+
+## Cấu trúc
+
+| File | Nội dung |
+|---|---|
+| `js/main.js` | Danh sách trò, menu, màn nhắc theo giờ, các nút |
+| `js/tro-do.js` | Luồng chung: giới thiệu → đố → ăn mừng |
+| `js/game-*.js` | Nội dung từng trò |
+| `js/ngon-ngu.js` | Chuyển tiếng Việt / tiếng Anh |
+| `js/am-thanh.js` | Phát giọng, nhạc nền và tiếng xe (tạo bằng Web Audio) |
+| `js/rieng.js` | Tên và hình nhân vật dẫn trò: sửa file này để làm bản riêng |
+| `js/chung.js` | Phố, chim, pháo giấy, bảng tên |
+| `js/xe.js`, `js/hinh-*.js`, `js/canh.js` | Hình vẽ SVG |
+| `sw.js`, `manifest.webmanifest`, `icon/` | Cài như app và chơi không cần mạng |
+| `font/` | Font Baloo 2 (giấy phép OFL) |
+| `voice.js`, `voice-en.js` | Giọng nói đã đóng gói, sinh ra từ `giong/` |
+
+### Thêm trò mới
+
+1. Viết `js/game-<tên>.js` theo mẫu `js/game-xe.js`.
+2. Thêm thẻ `<script>` vào `index.html` và một dòng vào danh sách `TRO` trong `js/main.js`.
+3. Thêm các file mới vào danh sách `FILE` trong `sw.js`, nếu không thì trò mới không chơi được khi mất mạng.
+4. Thêm câu thoại vào `tao-giong.mjs` rồi thu giọng.
+
+### Thu giọng
+
+```bash
+OPENAI_API_KEY=... node tao-giong.mjs
+```
+
+Script chỉ thu những câu chưa có trong `giong/`, rồi đóng gói lại hai file `voice*.js`. Muốn thu lại câu nào thì xóa file mp3 của câu đó. Cần Node.js 18 trở lên.
+
+> Model `gpt-4o-mini-tts` ngừng hoạt động ngày 6/1/2027. Giọng đã thu vẫn dùng bình thường, nhưng muốn thu thêm sau ngày đó phải đổi script sang model khác.
+
+## Ghi chú
+
+- Giọng nói trong trò chơi do AI tạo.
+- Trò chơi không thu âm và không gửi câu trả lời của bé đi đâu. Trình duyệt chỉ lưu ngôn ngữ đã chọn và các bộ thẻ chưa học.
+- Nhân vật dẫn trò là chú voi con, vẽ bằng SVG trong `anh/`.
